@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://angelamariadigital.github.io/inge-pool-service/sitemap.xml

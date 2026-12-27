@@ -969,27 +969,16 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const body=d.querySelector('.chatbody');
   body.style.padding='0';
   body.replaceChildren();
-  const app=document.createElement('div');app.className='agent-sim';
-  const bar=document.createElement('div');bar.className='agent-bar';bar.textContent=es?'Pooli | Español':'Pooli | English';app.append(bar);
-  const conversation=document.createElement('div');conversation.className='agent-conversation';
-  const greeting=document.createElement('div');greeting.className='agent-greeting';
-  greeting.innerHTML='<span class="agent-avatar">🦦</span><span>'+(es?'¡Hola! Soy Pooli, el asistente virtual de INGEPOOL SERVICE. ¿En qué puedo ayudarte con tu piscina?':'Hi! I’m Pooli, your INGEPOOL SERVICE virtual assistant. How can I help with your pool?')+'</span>';conversation.append(greeting);
-  const choices=es?['¿Cuánto cuesta el mantenimiento mensual de la piscina?','¿Qué incluye el mantenimiento mensual?','¿Atienden piscinas de agua salada y de cloro?']:['How much does monthly pool maintenance cost?','What is included in monthly pool maintenance?','Do you service saltwater and chlorine pools?'];
-  const answers=es?[
-   'Los planes de mantenimiento mensual comienzan en $100 USD. El precio puede variar según el tamaño y las condiciones de la piscina y la frecuencia del servicio. Contáctanos para una cotización gratuita.',
-   'Incluye análisis y balance de los químicos del agua, aspirado, cepillado de paredes y escalones, retiro de residuos de la superficie, vaciado de canastas y revisión de los equipos. Los servicios específicos dependen del plan seleccionado.',
-   '¡Sí! Atendemos piscinas de agua salada y de cloro. El servicio puede incluir análisis y balance del agua, revisión del sistema de sal y controles preventivos de los equipos.'
-  ]:[
-   'Our monthly pool maintenance plans start at $100 USD. The price may vary depending on pool size and condition, and service frequency. Contact us for a free estimate.',
-   'Service includes water testing and chemical balancing, vacuuming, brushing walls and steps, skimming debris, emptying baskets, and checking pool equipment. Specific services depend on the selected plan.',
-   'Yes! We service both saltwater and traditional chlorine pools. Service can include water testing and balancing, salt system inspections, and preventive equipment checks.'
-  ];
-  choices.forEach((label,i)=>{const b=document.createElement('button');b.className='agent-prompt';b.textContent=label;b.onclick=()=>{const a=document.createElement('div');a.className='agent-answer';a.textContent=answers[i];conversation.append(a);conversation.scrollTop=conversation.scrollHeight};conversation.append(b)});
-  const hint=document.createElement('div');hint.className='agent-powered';hint.textContent='Powered by Orkestic';app.append(conversation,hint);
-  const composer=document.createElement('div');composer.className='agent-composer';composer.innerHTML='<span aria-hidden="true">◖</span><span>'+(es?'Escribe un mensaje...':'Type a message...')+'</span><b aria-hidden="true">↑</b>';app.append(composer);body.append(app);
+  const frame=document.createElement('iframe');
+  frame.className='pooli-live-chat';
+  frame.title=es?'Chat con Pooli en español':'Chat with Pooli in English';
+  frame.src='https://app.orkestic.com/agents/'+(es?'87420193':'3677979')+'/embed';
+  frame.setAttribute('allow','microphone');
+  frame.style.cssText='display:block;width:100%;height:min(560px,64dvh);min-height:380px;border:0;background:#fff';
+  body.append(frame);
  }
  document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{render();d.showModal()});
- document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{if(d.open)render()}));
+ document.querySelectorAll('.chat-langs [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(d.open)render()}));
 })();
 </script>
 </body></html>

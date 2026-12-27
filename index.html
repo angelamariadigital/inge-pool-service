@@ -974,15 +974,15 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const conversation=document.createElement('div');conversation.className='agent-conversation';
   const greeting=document.createElement('div');greeting.className='agent-greeting';
   greeting.innerHTML='<span class="agent-avatar">🦦</span><span>'+(es?'¡Hola! Soy Pooli, el asistente virtual de INGEPOOL SERVICE. ¿En qué puedo ayudarte con tu piscina?':'Hi! I’m Pooli, your INGEPOOL SERVICE virtual assistant. How can I help with your pool?')+'</span>';conversation.append(greeting);
-  const choices=es?['¿Cada cuánto necesita mantenimiento mi piscina?','¿Mi piscina tiene una fuga?','Solicitar cotización gratis']:['How often should my pool be serviced?','Do I have a pool leak?','Get a free quote'];
+  const choices=es?['¿Cuánto cuesta el mantenimiento mensual de la piscina?','¿Qué incluye el mantenimiento mensual?','¿Atienden piscinas de agua salada y de cloro?']:['How much does monthly pool maintenance cost?','What is included in monthly pool maintenance?','Do you service saltwater and chlorine pools?'];
   const answers=es?[
-   'La frecuencia depende del uso y las condiciones del agua. Tenemos planes mensuales desde $100. ¿Quieres ver los planes?',
-   'Si debes rellenar con frecuencia o notas humedad, conviene solicitar una revisión. La cotización es gratuita.',
-   '¡Claro! Toca “Cotiza gratis” abajo para preparar tu solicitud por WhatsApp.'
+   'Los planes de mantenimiento mensual comienzan en $100 USD. El precio puede variar según el tamaño y las condiciones de la piscina y la frecuencia del servicio. Contáctanos para una cotización gratuita.',
+   'Incluye análisis y balance de los químicos del agua, aspirado, cepillado de paredes y escalones, retiro de residuos de la superficie, vaciado de canastas y revisión de los equipos. Los servicios específicos dependen del plan seleccionado.',
+   '¡Sí! Atendemos piscinas de agua salada y de cloro. El servicio puede incluir análisis y balance del agua, revisión del sistema de sal y controles preventivos de los equipos.'
   ]:[
-   'The right schedule depends on pool use and water conditions. Monthly plans start at $100. Would you like to see the plans?',
-   'Frequent refills or damp spots are worth checking. You can request a free quote for a leak inspection.',
-   'Sure! Tap “Free quote” below to prepare your request through WhatsApp.'
+   'Our monthly pool maintenance plans start at $100 USD. The price may vary depending on pool size and condition, and service frequency. Contact us for a free estimate.',
+   'Service includes water testing and chemical balancing, vacuuming, brushing walls and steps, skimming debris, emptying baskets, and checking pool equipment. Specific services depend on the selected plan.',
+   'Yes! We service both saltwater and traditional chlorine pools. Service can include water testing and balancing, salt system inspections, and preventive equipment checks.'
   ];
   choices.forEach((label,i)=>{const b=document.createElement('button');b.className='agent-prompt';b.textContent=label;b.onclick=()=>{const a=document.createElement('div');a.className='agent-answer';a.textContent=answers[i];conversation.append(a);conversation.scrollTop=conversation.scrollHeight};conversation.append(b)});
   const hint=document.createElement('div');hint.className='agent-powered';hint.textContent='Powered by Orkestic';app.append(conversation,hint);

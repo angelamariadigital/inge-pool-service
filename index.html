@@ -977,4 +977,21 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  document.querySelectorAll('.chat-langs [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(d.open)render()}));
 })();
 </script>
+
+<script>
+(()=>{
+ const host=location.hostname.toLowerCase();
+ if(host!=='ingepool.com' && host!=='www.ingepool.com') return;
+ const fixPaths=()=>{
+  document.querySelectorAll('link[rel="stylesheet"]').forEach(link=>{
+   const path=new URL(link.href,location.href).pathname;
+   if(path.endsWith('/inge-pool-service/styles.css')) link.href='/styles.css';
+  });
+  document.querySelectorAll('a[href^="/inge-pool-service/"]').forEach(a=>{
+   a.setAttribute('href',a.getAttribute('href').replace(/^\\/inge-pool-service\\//,'/'));
+  });
+ };
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fixPaths,{once:true}); else fixPaths();
+})();
+</script>
 </body></html>
